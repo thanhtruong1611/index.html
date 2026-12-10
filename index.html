@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Đánh Tiến giải stress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3efe6;--ink:#1d1b18;--card:#fff;--line:#d9d2c3;--hot:#e5391f;--btn:#1d1b18;--btnt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--ink:#f1ede4;--card:#26242b;--line:#3b3842;--btn:#f1ede4;--btnt:#17161a}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+header{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0}
+h1{font-size:22px;margin:0}
+.stat{font-size:15px;text-align:right;line-height:1.2}.stat b{font-size:26px;color:var(--hot)}
+#hp{width:calc(100% - 32px);max-width:448px;height:12px;background:var(--line);border-radius:6px;margin:8px 0;overflow:hidden}
+#hpf{height:100%;width:100%;background:var(--hot);transition:width .2s}
+#stage{position:relative;flex:1;width:100%;max-width:480px;display:flex;align-items:center;justify-content:center;min-height:0;cursor:crosshair}
+#wrap{position:relative;width:min(62vw,300px);aspect-ratio:360/516;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:48% 48% 46% 46%/42% 42% 58% 58%;pointer-events:none;-webkit-user-drag:none;border:4px solid var(--ink)}
+#marks{position:absolute;inset:0;pointer-events:none;border-radius:48% 48% 46% 46%/42% 42% 58% 58%;overflow:hidden}
+.mark{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,rgba(229,57,31,.65),rgba(229,57,31,0) 70%)}
+.fx{position:absolute;font-weight:800;font-size:34px;color:var(--hot);pointer-events:none;text-shadow:2px 2px 0 var(--ink);animation:pop .7s ease-out forwards;white-space:nowrap}
+@keyframes pop{0%{transform:translate(-50%,0) scale(.4) rotate(-8deg);opacity:1}30%{transform:translate(-50%,-10px) scale(1.3) rotate(6deg)}100%{transform:translate(-50%,-70px) scale(1) rotate(-4deg);opacity:0}}
+.tool{position:absolute;font-size:80px;pointer-events:none;z-index:5;transition:transform .12s ease-in}
+.stars{position:absolute;top:-6%;left:50%;width:100%;text-align:center;font-size:30px;transform:translateX(-50%);display:none;pointer-events:none;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+nav{display:flex;gap:8px;padding:10px 16px 14px;width:100%;max-width:480px}
+nav button{flex:1;font:inherit;font-size:17px;font-weight:700;padding:10px 4px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+#reset{flex:0 0 auto;padding:10px 14px}
+.hint{font-size:13px;opacity:.7;margin:0 0 4px}
+.tear{position:absolute;top:70%;font-size:34px;display:none;pointer-events:none;animation:drip 1s ease-in infinite}
+.tear.b{animation-delay:.4s}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(90px);opacity:0}}
+.say{position:absolute;left:50%;bottom:-9%;transform:translateX(-50%);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:6px 12px;font-weight:800;font-size:17px;white-space:nowrap;display:none;pointer-events:none;z-index:4}
+@media (prefers-reduced-motion:reduce){#wrap{transition:none}.stars{animation:none}}
+</style></head><body>
+<header><h1>Đánh Tiến giải stress</h1><div class="stat">Combo<br><b id="score">0</b></div></header>
+<div id="hp"><div id="hpf"></div></div>
+<div id="stage"><div id="wrap"><img id="face" alt="Khuôn mặt" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAIEAWgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDSUscKDgVWu5cYiTljVqaaO2i6BnPrVexQGRriVcnsK+pbPKLVtCLSEIozI3P0qK8keNRaRHDyfePcCrLSCCMzuMufuDNRWUJJa7nPOcjNHkIbLt06x8tf9Y1O06AQRNI5+Y/MxqCLdqF8ZSP3ScjNSardhUW3iHzNwMUX6jIXZtSvwo4iQ1ZY/aJlgj/1MRy2D1NQ4Gm2SqvNxNwPanriC3Ea/fbqaEDLfmB2wM7RgHnqakkRX2xOMyMfmBPCrUFqqRjexGF6ZONxqSVykbO+C7H8qGIq3FkYZc2r8H+DsahCx3LCKdBHJjAx3rQhOF3uOfSpLmOCfAb/AFh4QjrXFiMDCqrrRm9LESgzFcXNhLhwWjB4IPSti01kXEIiuAJEHfHIqpKZIcJcpuj6FgKqywRDdLAcAc49K8SpRqUJanrU68KkbS1N82kJKyRNvXGSvXFV5MyAkp5Y7HvWLBqE8e3YduOSa3bV7e9x9oZ3b3bGK7KGPa0qHPVwilrTHwW+eQsnP8RNXwY7WHdLIF44z/hVG4NvYDAnRQedxk6fhmse91WEhjbpNM5/jfJH5V6LrQaumef7OV7MuX+uMxMFo2M/eZjtP+NZEbzrcF4XjLhSWITCgf57mqb6jDbkTzJHu9D/AIVnXGvodzCMH/aJ/pXLOvFPc6IU7I6Q3F7CiM09uv
